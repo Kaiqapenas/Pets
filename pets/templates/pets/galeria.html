@@ -1,0 +1,1227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digitown · Cadastro de Pets para Adoção</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'pets/logo-mark.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': 'var(--color-bg-primary)',
+            'bg-card': 'var(--color-bg-card)',
+            'text-primary': 'var(--color-text-primary)',
+            'border-primary': 'var(--color-border-primary)',
+            'brand-blue': 'var(--color-brand-blue)',
+            'gray-100': 'var(--color-gray-100)',
+            'blue-500': 'var(--color-blue-500)',
+            'black-900': 'var(--color-black-900)',
+          },
+          fontFamily: {
+            primary: ['"Space Grotesk"', 'sans-serif'],
+          },
+          borderRadius: {
+            none: '0px',
+            md: 'var(--radius-md)',
+            lg: 'var(--radius-lg)',
+            xl: 'var(--radius-lg)',
+            full: 'var(--radius-pill)',
+            pill: 'var(--radius-pill)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      /* Dark Mode Digitown (padrão) */
+      --color-black-900: #1F1E1C;
+      --color-white-50: #FFFAFA;
+      --color-bg-primary: var(--color-black-900);
+      --color-bg-card: rgba(255, 250, 250, 0.05);
+      --color-text-primary: var(--color-white-50);
+      --color-border-primary: rgba(255, 250, 250, 0.18);
+      --color-surface: rgba(255, 250, 250, 0.08);
+      --color-gray-100: rgba(255, 250, 250, 0.12);
+      --color-brand-blue: #0052CC;
+      --color-blue-500: #0052CC;
+
+      --font-family-primary: 'Space Grotesk', sans-serif;
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-xl: 1.25rem;
+      --font-size-3xl: 2rem;
+      --font-size-6xl: clamp(2.75rem, 6vw, 4.5rem);
+      --font-weight-medium: 500;
+      --font-weight-bold: 700;
+      --letter-spacing-tight: -0.03em;
+
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 0.5rem;
+      --spacing-md: 1.25rem;
+      --spacing-lg: 2rem;
+      --spacing-xl: 3rem;
+      --spacing-2xl: 4.5rem;
+      --layout-grid-gap-base: 1.5rem;
+      --layout-grid-gap-section: 2.5rem;
+      --button-padding-y-desktop: 0.85rem;
+      --button-padding-x-desktop: 1.35rem;
+
+      --radius-none: 0px;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-pill: 9999px;
+      --duration-fast: 150ms;
+      --duration-medium: 300ms;
+      --ease-default: ease-in-out;
+      --transition-hover-quick: all var(--duration-fast) var(--ease-default);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      font-family: var(--font-family-primary);
+      background-color: var(--color-black-900);
+      color: var(--color-white-50);
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .site-header {
+      background-color: var(--color-black-900);
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .site-header__top {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 0;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .logo-mark img {
+      display: block;
+      height: 5rem; /* ~80px */
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .site-header__hero {
+      margin-top: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .site-header__title {
+      margin: 0;
+      font-family: var(--font-family-primary);
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-6xl);
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: 1;
+      color: var(--color-white-50);
+      max-width: 14ch;
+    }
+
+    .site-header__subtitle {
+      margin: var(--spacing-md) 0 0;
+      max-width: 42rem;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: 1.4;
+      color: rgba(255, 250, 250, 0.72);
+    }
+
+    /* ─── LAYOUT ASSIMÉTRICO ─── */
+    .catalog-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--spacing-xl) 1.25rem calc(var(--spacing-xl) * 1.4);
+    }
+
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: var(--layout-grid-gap-section);
+      align-items: start;
+    }
+
+    .filters-panel {
+      position: sticky;
+      top: 1.25rem;
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+
+    .filters-panel__title {
+      margin: 0;
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--color-white-50);
+    }
+
+    .filters-panel__hint {
+      margin: 0.4rem 0 0;
+      font-size: var(--font-size-sm);
+      opacity: 0.7;
+      letter-spacing: var(--letter-spacing-tight);
+      color: var(--color-white-50);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .filter-group__label {
+      margin: 0;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(255, 250, 250, 0.65);
+    }
+
+    .filter-group__buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    /* Botão secundário (filtro inativo) — estilo "Agendar demonstração" */
+    .filter-btn {
+      width: 100%;
+      border: 1px solid var(--color-border-primary) !important;
+      border-radius: var(--radius-pill) !important;
+      background-color: transparent;
+      color: var(--color-white-50);
+      padding: 0.7rem 1.1rem;
+      font-family: inherit;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-tight);
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-hover-quick);
+    }
+
+    .filter-btn:hover {
+      background-color: rgba(255, 250, 250, 0.08);
+      color: var(--color-white-50);
+    }
+
+    /* Botão primário ativo — estilo "Conheça os produtos" */
+    .filter-btn.active {
+      background-color: var(--color-blue-500) !important;
+      color: var(--color-white-50) !important;
+      border: none !important;
+      border-radius: var(--radius-pill) !important;
+    }
+
+    .filter-btn.active:hover {
+      background-color: #1463e0 !important;
+      color: var(--color-white-50) !important;
+    }
+
+    .catalog-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    #status-galeria {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      min-height: 1.25rem;
+    }
+
+    #galeria-pets {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: var(--layout-grid-gap-base);
+    }
+
+    @media (min-width: 768px) {
+      #galeria-pets {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1100px) {
+      #galeria-pets {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* ─── CARDS CLEAN / FUTURISTAS ─── */
+    #galeria-pets .pet-card {
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color var(--duration-fast) var(--ease-default),
+        background-color var(--duration-fast) var(--ease-default),
+        transform var(--duration-medium) var(--ease-default);
+    }
+
+    #galeria-pets .pet-card:hover {
+      background-color: rgba(255, 250, 250, 0.08);
+      border-color: rgba(255, 250, 250, 0.28);
+      transform: translateY(-2px);
+    }
+
+    #galeria-pets .pet-img-container {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-border-primary);
+      background: var(--color-surface);
+    }
+
+    #galeria-pets .pet-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform var(--duration-medium) var(--ease-default);
+    }
+
+    #galeria-pets .pet-card:hover .pet-img-container img {
+      transform: scale(1.03);
+    }
+
+    #galeria-pets .pet-info {
+      padding: var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+      flex: 1;
+    }
+
+    #galeria-pets .pet-title {
+      margin: 0;
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--color-white-50);
+    }
+
+    #galeria-pets .pet-meta {
+      margin: 0;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      color: rgba(255, 250, 250, 0.7);
+    }
+
+    #galeria-pets .pet-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    #galeria-pets .pet-badge,
+    .detail-badge {
+      background: var(--color-gray-100);
+      color: var(--color-white-50);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-pill);
+      padding: 0.2rem 0.55rem;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    #galeria-pets .pet-badge.is-inactive,
+    .detail-badge.is-inactive {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    /* Botão pílula principal — "Quero Adotar" */
+    #galeria-pets .btn-adotar {
+      width: calc(100% - (var(--spacing-md) * 2));
+      margin: 0 var(--spacing-md) var(--spacing-md);
+      border: none !important;
+      border-radius: var(--radius-pill) !important;
+      background-color: var(--color-blue-500) !important;
+      color: var(--color-white-50) !important;
+      padding: var(--button-padding-y-desktop) var(--button-padding-x-desktop);
+      font-family: inherit;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-tight);
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-hover-quick);
+    }
+
+    #galeria-pets .btn-adotar:hover {
+      background-color: #1463e0 !important;
+      color: var(--color-white-50) !important;
+    }
+
+    #lista-vazia {
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-card);
+      padding: calc(var(--spacing-xl) * 1.2) var(--spacing-lg);
+      text-align: center;
+      color: var(--color-white-50);
+    }
+
+    #lista-vazia h3 {
+      margin: 0;
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: 1;
+    }
+
+    #lista-vazia p {
+      margin: var(--spacing-md) auto 0;
+      max-width: 28rem;
+      font-size: var(--font-size-base);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    /* ─── MODAIS ─── */
+    #modal-detalhes {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #modal-detalhes.is-open {
+      display: flex;
+    }
+
+    #modal-detalhes-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    #modal-detalhes-panel {
+      position: relative;
+      z-index: 1;
+      width: min(1100px, 100%);
+      max-height: min(90vh, 900px);
+      overflow: auto;
+      background: var(--color-black-900);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      color: var(--color-white-50);
+    }
+
+    .detail-gallery {
+      border-right: 1px solid var(--color-border-primary);
+      background: var(--color-bg-card);
+      padding: var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      min-height: 420px;
+    }
+
+    .detail-main-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+    }
+
+    .detail-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .detail-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      opacity: 0.75;
+    }
+
+    .detail-thumb.is-active,
+    .detail-thumb:hover {
+      opacity: 1;
+      outline: 2px solid var(--color-blue-500);
+      outline-offset: -2px;
+    }
+
+    .detail-content {
+      padding: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .detail-kicker {
+      margin: 0;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--color-blue-500);
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-tight);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .detail-idade {
+      margin: 0;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .detail-descricao {
+      margin: 0;
+      font-size: var(--font-size-base);
+      line-height: 1.7;
+      letter-spacing: var(--letter-spacing-tight);
+      white-space: pre-wrap;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: var(--spacing-md);
+    }
+
+    .detail-btn,
+    .modal-btn {
+      border-radius: var(--radius-pill) !important;
+      padding: var(--button-padding-y-desktop) var(--button-padding-x-desktop);
+      font-family: inherit;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-tight);
+      cursor: pointer;
+      transition: var(--transition-hover-quick);
+    }
+
+    .detail-btn-primary,
+    .modal-btn-primary {
+      border: none !important;
+      background-color: var(--color-blue-500) !important;
+      color: var(--color-white-50) !important;
+    }
+
+    .detail-btn-primary:hover,
+    .modal-btn-primary:hover {
+      background-color: #1463e0 !important;
+      color: var(--color-white-50) !important;
+    }
+
+    .detail-btn-ghost,
+    .modal-btn-ghost {
+      background-color: transparent;
+      color: var(--color-white-50);
+      border: 1px solid var(--color-border-primary) !important;
+    }
+
+    .detail-btn-ghost:hover,
+    .modal-btn-ghost:hover {
+      background-color: rgba(255, 250, 250, 0.08);
+      color: var(--color-white-50);
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 2;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-pill) !important;
+      background: var(--color-bg-card);
+      color: var(--color-white-50);
+      font-weight: var(--font-weight-bold);
+      cursor: pointer;
+      transition: var(--transition-hover-quick);
+    }
+
+    .detail-close:hover {
+      background: rgba(255, 250, 250, 0.12);
+      color: var(--color-white-50);
+    }
+
+    #modal-adocao {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #modal-adocao.is-open {
+      display: flex;
+    }
+
+    #modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    #modal-adocao-panel {
+      position: relative;
+      z-index: 1;
+      width: min(34rem, 100%);
+      background: var(--color-black-900);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      color: var(--color-white-50);
+    }
+
+    #modal-adocao-panel label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-white-50);
+    }
+
+    #justificativa {
+      width: 100%;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-card);
+      color: var(--color-white-50);
+      padding: 0.75rem;
+      font-family: inherit;
+      font-size: var(--font-size-sm);
+      resize: vertical;
+      outline: none;
+    }
+
+    #justificativa:focus {
+      border-color: var(--color-blue-500);
+    }
+
+    @media (max-width: 960px) {
+      .catalog-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .filters-panel {
+        position: static;
+      }
+
+      .filter-group__buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .site-header__title {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      #modal-detalhes-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-gallery {
+        border-right: none;
+        border-bottom: 2px solid var(--color-border-primary);
+      }
+    }
+  </style>
+</head>
+<body>
+  {% csrf_token %}
+
+  <div
+    id="toast"
+    class="pointer-events-none fixed left-1/2 top-5 z-[70] hidden w-[min(92vw,28rem)] -translate-x-1/2 border-2 border-[var(--color-border-primary)] px-4 py-3 text-sm font-medium"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- ─── HEADER / NAVIGATION ─── -->
+  <header class="site-header">
+    <div class="site-header__top px-8">
+      <div class="w-full flex flex-col md:flex-row md:items-start md:justify-between gap-6 pb-12">
+        <div class="site-header__hero">
+          <h1 class="site-header__title">Cadastro de Pets para Adoção</h1>
+          <p class="site-header__subtitle">
+            Catálogo público integrado à plataforma Digitown com filtros avançados por espécie e porte.
+          </p>
+        </div>
+
+        <a href="/" class="nav-logo flex items-center gap-2 flex-shrink-0 md:ml-auto" aria-label="Digitown">
+          <div class="logo-mark flex h-20 items-center justify-center flex-shrink-0">
+            <img src="/static/imagens/logo.png" class="h-20 w-auto max-w-none object-contain flex-shrink-0" alt="Digitown Logo">
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-shell">
+    <!-- ─── LAYOUT ASSIMÉTRICO ─── -->
+    <div class="catalog-layout">
+      <aside class="filters-panel" aria-label="Filtros do catálogo">
+        <div>
+          <h2 class="filters-panel__title">Filtros</h2>
+          <p class="filters-panel__hint">Atualiza a galeria ao selecionar.</p>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-group__label">Espécie</p>
+          <div id="filtro-especie" class="filter-group__buttons">
+            <button type="button" data-especie="" class="filter-btn active rounded-full">Todas</button>
+            <button type="button" data-especie="CAO" class="filter-btn rounded-full">Cães</button>
+            <button type="button" data-especie="GATO" class="filter-btn rounded-full">Gatos</button>
+            <button type="button" data-especie="OUTRO" class="filter-btn rounded-full">Outros</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-group__label">Porte</p>
+          <div id="filtro-porte" class="filter-group__buttons">
+            <button type="button" data-porte="" class="filter-btn active rounded-full">Todos</button>
+            <button type="button" data-porte="P" class="filter-btn rounded-full">Pequeno</button>
+            <button type="button" data-porte="M" class="filter-btn rounded-full">Médio</button>
+            <button type="button" data-porte="G" class="filter-btn rounded-full">Grande</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="catalog-main">
+        <div id="status-galeria">Carregando pets disponíveis...</div>
+        <div id="galeria-pets"></div>
+        <section id="lista-vazia" class="hidden">
+          <h3>Nenhum pet encontrado</h3>
+          <p>
+            Não há animais disponíveis para os filtros selecionados.
+            Tente outra espécie ou porte para continuar a busca.
+          </p>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de Detalhes -->
+  <div id="modal-detalhes" aria-hidden="true">
+    <div id="modal-detalhes-backdrop"></div>
+    <div id="modal-detalhes-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button type="button" id="detail-close" class="detail-close" aria-label="Fechar detalhes">✕</button>
+      <aside class="detail-gallery">
+        <img id="detail-main-image" class="detail-main-image" src="" alt="Foto do pet">
+        <div id="detail-thumbs" class="detail-thumbs"></div>
+      </aside>
+      <div class="detail-content">
+        <p class="detail-kicker">Perfil do pet</p>
+        <h2 id="detail-title" class="detail-title">—</h2>
+        <p id="detail-idade" class="detail-idade"></p>
+        <div id="detail-badges" class="detail-badges"></div>
+        <p id="detail-temperamento" class="detail-idade"></p>
+        <p id="detail-descricao" class="detail-descricao"></p>
+        <div class="detail-actions">
+          <button type="button" id="detail-btn-adotar" class="detail-btn detail-btn-primary">Quero Adotar</button>
+          <button type="button" id="detail-btn-fechar" class="detail-btn detail-btn-ghost">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Adoção -->
+  <div id="modal-adocao" aria-hidden="true">
+    <div id="modal-backdrop"></div>
+    <div id="modal-adocao-panel" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button type="button" id="modal-fechar" class="detail-close" aria-label="Fechar">✕</button>
+      <p class="detail-kicker">Solicitação de adoção</p>
+      <h2 id="modal-titulo" class="detail-title" style="font-size: clamp(1.6rem, 3vw, 2rem); margin-top: 0.5rem;">
+        Quero adotar <span id="modal-pet-nome" style="color: var(--color-blue-500);"></span>
+      </h2>
+      <p class="detail-idade" style="margin: 0.75rem 0 1.25rem;">
+        Conte um pouco sobre você e o motivo da adoção. Nossa equipe fará a triagem.
+      </p>
+      <form id="form-adocao">
+        <input type="hidden" id="modal-pet-id" name="pet" value="">
+        <div style="margin-bottom: 1rem;">
+          <label for="justificativa">Justificativa de Adoção</label>
+          <textarea
+            id="justificativa"
+            name="justificativa"
+            rows="5"
+            required
+            maxlength="2000"
+            placeholder="Ex.: Tenho espaço, tempo e experiência com pets..."
+          ></textarea>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" id="modal-cancelar" class="modal-btn modal-btn-ghost">Cancelar</button>
+          <button type="submit" id="btn-enviar-adocao" class="modal-btn modal-btn-primary">Enviar solicitação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const galeriaEl = document.getElementById('galeria-pets');
+    const statusEl = document.getElementById('status-galeria');
+    const listaVaziaEl = document.getElementById('lista-vazia');
+    const toastEl = document.getElementById('toast');
+
+    const modalEl = document.getElementById('modal-adocao');
+    const modalPetNome = document.getElementById('modal-pet-nome');
+    const modalPetId = document.getElementById('modal-pet-id');
+    const formAdocao = document.getElementById('form-adocao');
+    const justificativaEl = document.getElementById('justificativa');
+    const btnEnviar = document.getElementById('btn-enviar-adocao');
+
+    const modalDetalhes = document.getElementById('modal-detalhes');
+    const detailMainImage = document.getElementById('detail-main-image');
+    const detailThumbs = document.getElementById('detail-thumbs');
+    const detailTitle = document.getElementById('detail-title');
+    const detailIdade = document.getElementById('detail-idade');
+    const detailBadges = document.getElementById('detail-badges');
+    const detailTemperamento = document.getElementById('detail-temperamento');
+    const detailDescricao = document.getElementById('detail-descricao');
+    const detailBtnAdotar = document.getElementById('detail-btn-adotar');
+
+    let petDetalheAtual = null;
+
+    const filtros = { especie: '', porte: '' };
+
+    const ESPECIE_LABEL = { CAO: 'Cão', GATO: 'Gato', OUTRO: 'Outro' };
+    const PORTE_LABEL = { P: 'Pequeno', M: 'Médio', G: 'Grande' };
+
+    function escapeHtml(texto) {
+      return String(texto)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+      return null;
+    }
+
+    function getCsrfToken() {
+      const input = document.querySelector('[name=csrfmiddlewaretoken]');
+      return (input && input.value) || getCookie('csrftoken') || '';
+    }
+
+    let toastTimer = null;
+    function mostrarToast(mensagem, tipo = 'info') {
+      const estilos = {
+        success: 'background: var(--color-blue-500); color: var(--color-white-50);',
+        warning: 'background: rgba(255,250,250,0.12); color: var(--color-white-50);',
+        error: 'background: #3a1f1f; color: var(--color-white-50);',
+        info: 'background: var(--color-bg-card); color: var(--color-white-50);',
+      };
+      toastEl.style.cssText = `position:fixed;left:50%;top:1.25rem;z-index:70;width:min(92vw,28rem);transform:translateX(-50%);border:1px solid var(--color-border-primary);border-radius:var(--radius-pill);padding:0.75rem 1rem;font-size:0.875rem;font-weight:500;${estilos[tipo] || estilos.info}`;
+      toastEl.textContent = mensagem;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 4200);
+    }
+
+    function badgeSaude(ativo, label) {
+      return `<span class="pet-badge ${ativo ? '' : 'is-inactive'}">${label}</span>`;
+    }
+
+    function detailBadge(ativo, label) {
+      return `<span class="detail-badge ${ativo ? '' : 'is-inactive'}">${label}</span>`;
+    }
+
+    function cardPet(pet) {
+      const foto = pet.foto_capa || 'https://placehold.co/600x600/EEEEEF/1F1E1C?text=Sem+foto';
+      const necessidades = pet.necessidades_especiais
+        ? '<span class="pet-badge">Necessidades especiais</span>'
+        : '';
+      const nome = escapeHtml(pet.nome);
+
+      return `
+        <article class="pet-card" data-pet-id="${pet.id}" data-pet-nome="${nome}">
+          <div class="pet-img-container">
+            <img src="${escapeHtml(foto)}" alt="Foto de ${nome}" loading="lazy">
+          </div>
+          <div class="pet-info">
+            <h3 class="pet-title">${nome}</h3>
+            <p class="pet-meta">
+              ${ESPECIE_LABEL[pet.especie] || pet.especie}
+              · ${PORTE_LABEL[pet.porte] || pet.porte}
+              · ${escapeHtml(pet.idade || 'Idade não informada')}
+            </p>
+            <div class="pet-badges">
+              ${badgeSaude(pet.castrado, 'Castrado')}
+              ${badgeSaude(pet.vacinado, 'Vacinado')}
+              ${badgeSaude(pet.vermifugado, 'Vermifugado')}
+              ${necessidades}
+            </div>
+          </div>
+            <button
+              type="button"
+              class="btn-adotar rounded-full"
+              data-pet-id="${pet.id}"
+              data-pet-nome="${nome}"
+            >
+              Quero Adotar
+            </button>
+        </article>
+      `;
+    }
+
+    function montarUrl() {
+      const params = new URLSearchParams();
+      if (filtros.especie) params.set('especie', filtros.especie);
+      if (filtros.porte) params.set('porte', filtros.porte);
+      const query = params.toString();
+      return query ? `/api/pets/?${query}` : '/api/pets/';
+    }
+
+    function mostrarListaVazia() {
+      galeriaEl.innerHTML = '';
+      galeriaEl.classList.add('hidden');
+      listaVaziaEl.classList.remove('hidden');
+      statusEl.textContent = '';
+    }
+
+    function mostrarGaleria(pets) {
+      listaVaziaEl.classList.add('hidden');
+      galeriaEl.classList.remove('hidden');
+      statusEl.textContent = `${pets.length} pet${pets.length > 1 ? 's' : ''} encontrado${pets.length > 1 ? 's' : ''}.`;
+      galeriaEl.innerHTML = pets.map(cardPet).join('');
+    }
+
+    async function carregarPets() {
+      statusEl.textContent = 'Carregando pets disponíveis...';
+      galeriaEl.innerHTML = '';
+      galeriaEl.classList.remove('hidden');
+      listaVaziaEl.classList.add('hidden');
+
+      try {
+        const resposta = await fetch(montarUrl());
+        if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`);
+        const dados = await resposta.json();
+        const pets = Array.isArray(dados) ? dados : (dados.results || []);
+        if (!pets.length) {
+          mostrarListaVazia();
+          return;
+        }
+        mostrarGaleria(pets);
+      } catch (erro) {
+        console.error(erro);
+        statusEl.textContent = 'Não foi possível carregar a galeria. Tente novamente.';
+        listaVaziaEl.classList.add('hidden');
+      }
+    }
+
+    function setDetailImage(url, alt) {
+      detailMainImage.src = url;
+      detailMainImage.alt = alt;
+      detailThumbs.querySelectorAll('.detail-thumb').forEach((thumb) => {
+        thumb.classList.toggle('is-active', thumb.dataset.url === url);
+      });
+    }
+
+    function renderDetailGallery(pet) {
+      const imagens = (pet.imagens || []).map((item) => item.url).filter(Boolean);
+      if (!imagens.length && pet.foto_capa) imagens.push(pet.foto_capa);
+      if (!imagens.length) imagens.push('https://placehold.co/800x800/EEEEEF/1F1E1C?text=Sem+foto');
+
+      setDetailImage(imagens[0], `Foto de ${pet.nome}`);
+      detailThumbs.innerHTML = imagens.map((url, index) => `
+        <img
+          src="${escapeHtml(url)}"
+          alt="Foto ${index + 1} de ${escapeHtml(pet.nome)}"
+          class="detail-thumb ${index === 0 ? 'is-active' : ''}"
+          data-url="${escapeHtml(url)}"
+        >
+      `).join('');
+    }
+
+    function renderDetailContent(pet) {
+      petDetalheAtual = pet;
+      detailTitle.textContent = pet.nome || '—';
+      detailIdade.textContent = [
+        ESPECIE_LABEL[pet.especie] || pet.especie,
+        PORTE_LABEL[pet.porte] || pet.porte,
+        pet.idade || 'Idade não informada',
+      ].filter(Boolean).join(' · ');
+
+      const badges = [
+        detailBadge(pet.castrado, 'Castrado'),
+        detailBadge(pet.vacinado, 'Vacinado'),
+        detailBadge(pet.vermifugado, 'Vermifugado'),
+      ];
+      if (pet.necessidades_especiais) {
+        badges.push('<span class="detail-badge">Necessidades especiais</span>');
+      }
+      detailBadges.innerHTML = badges.join('');
+      detailTemperamento.textContent = pet.temperamento ? `Temperamento: ${pet.temperamento}` : '';
+      const descricao = [pet.descricao, pet.detalhes_saude].filter(Boolean).join('\n\n');
+      detailDescricao.textContent = descricao || 'Sem descrição cadastrada para este pet.';
+      detailBtnAdotar.dataset.petId = pet.id;
+      detailBtnAdotar.dataset.petNome = pet.nome;
+      renderDetailGallery(pet);
+    }
+
+    async function abrirModalDetalhes(petId) {
+      modalDetalhes.classList.add('is-open');
+      modalDetalhes.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      detailTitle.textContent = 'Carregando...';
+      detailIdade.textContent = '';
+      detailBadges.innerHTML = '';
+      detailTemperamento.textContent = '';
+      detailDescricao.textContent = 'Buscando dados e galeria do pet...';
+      detailThumbs.innerHTML = '';
+      detailMainImage.src = 'https://placehold.co/800x800/EEEEEF/1F1E1C?text=...';
+
+      try {
+        const resposta = await fetch(`/api/pets/${petId}/`);
+        if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`);
+        renderDetailContent(await resposta.json());
+      } catch (erro) {
+        console.error(erro);
+        detailTitle.textContent = 'Erro ao carregar';
+        detailDescricao.textContent = 'Não foi possível carregar os detalhes deste pet.';
+        mostrarToast('Falha ao abrir os detalhes do pet.', 'error');
+      }
+    }
+
+    function fecharModalDetalhes() {
+      modalDetalhes.classList.remove('is-open');
+      modalDetalhes.setAttribute('aria-hidden', 'true');
+      if (!modalEl.classList.contains('is-open')) {
+        document.body.classList.remove('modal-open');
+      }
+      petDetalheAtual = null;
+    }
+
+    function abrirModal(petId, petNome) {
+      modalPetId.value = petId;
+      modalPetNome.textContent = petNome;
+      justificativaEl.value = '';
+      modalEl.classList.add('is-open');
+      modalEl.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      justificativaEl.focus();
+    }
+
+    function fecharModal() {
+      modalEl.classList.remove('is-open');
+      modalEl.setAttribute('aria-hidden', 'true');
+      if (!modalDetalhes.classList.contains('is-open')) {
+        document.body.classList.remove('modal-open');
+      }
+      formAdocao.reset();
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = 'Enviar solicitação';
+    }
+
+    function ativarGrupo(containerId, atributo, valor) {
+      document.getElementById(containerId).querySelectorAll('.filter-btn').forEach((botao) => {
+        botao.classList.toggle('active', (botao.dataset[atributo] || '') === valor);
+      });
+    }
+
+    document.getElementById('filtro-especie').addEventListener('click', (evento) => {
+      const botao = evento.target.closest('button[data-especie]');
+      if (!botao) return;
+      filtros.especie = botao.dataset.especie || '';
+      ativarGrupo('filtro-especie', 'especie', filtros.especie);
+      carregarPets();
+    });
+
+    document.getElementById('filtro-porte').addEventListener('click', (evento) => {
+      const botao = evento.target.closest('button[data-porte]');
+      if (!botao) return;
+      filtros.porte = botao.dataset.porte || '';
+      ativarGrupo('filtro-porte', 'porte', filtros.porte);
+      carregarPets();
+    });
+
+    galeriaEl.addEventListener('click', (evento) => {
+      const botaoAdotar = evento.target.closest('.btn-adotar');
+      if (botaoAdotar) {
+        evento.stopPropagation();
+        abrirModal(botaoAdotar.dataset.petId, botaoAdotar.dataset.petNome);
+        return;
+      }
+      const card = evento.target.closest('.pet-card');
+      if (!card) return;
+      abrirModalDetalhes(card.dataset.petId);
+    });
+
+    detailThumbs.addEventListener('click', (evento) => {
+      const thumb = evento.target.closest('.detail-thumb');
+      if (!thumb) return;
+      setDetailImage(thumb.dataset.url, thumb.alt);
+    });
+
+    document.getElementById('detail-close').addEventListener('click', fecharModalDetalhes);
+    document.getElementById('detail-btn-fechar').addEventListener('click', fecharModalDetalhes);
+    document.getElementById('modal-detalhes-backdrop').addEventListener('click', fecharModalDetalhes);
+    detailBtnAdotar.addEventListener('click', () => {
+      const petId = detailBtnAdotar.dataset.petId;
+      const petNome = detailBtnAdotar.dataset.petNome || (petDetalheAtual && petDetalheAtual.nome) || '';
+      fecharModalDetalhes();
+      abrirModal(petId, petNome);
+    });
+
+    document.getElementById('modal-fechar').addEventListener('click', fecharModal);
+    document.getElementById('modal-cancelar').addEventListener('click', fecharModal);
+    document.getElementById('modal-backdrop').addEventListener('click', fecharModal);
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key !== 'Escape') return;
+      if (modalEl.classList.contains('is-open')) {
+        fecharModal();
+        return;
+      }
+      if (modalDetalhes.classList.contains('is-open')) fecharModalDetalhes();
+    });
+
+    formAdocao.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const petId = Number(modalPetId.value);
+      const justificativa = justificativaEl.value.trim();
+      if (!petId || !justificativa) {
+        mostrarToast('Preencha a justificativa para continuar.', 'warning');
+        return;
+      }
+
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = 'Enviando...';
+
+      try {
+        const resposta = await fetch('/api/adocoes/', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken(),
+          },
+          body: JSON.stringify({ pet: petId, justificativa }),
+        });
+
+        if (resposta.status === 403) {
+          mostrarToast('Você precisa estar logado para adotar!', 'warning');
+          return;
+        }
+        if (!resposta.ok) {
+          let detalhe = 'Não foi possível enviar a solicitação.';
+          try {
+            const erroJson = await resposta.json();
+            detalhe = erroJson.detail || detalhe;
+          } catch (_) { /* ignore */ }
+          mostrarToast(detalhe, 'error');
+          return;
+        }
+        fecharModal();
+        mostrarToast('Solicitação enviada com sucesso! Em breve entraremos em contato.', 'success');
+      } catch (erro) {
+        console.error(erro);
+        mostrarToast('Erro de conexão ao enviar a solicitação.', 'error');
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = 'Enviar solicitação';
+      }
+    });
+
+    carregarPets();
+  </script>
+</body>
+</html>

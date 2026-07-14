@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Cores Globais Digitown */
+    --primary: #0052CC !important;       /* Azul Executivo nos botões e focos */
+    --secondary: #1F1E1C !important;     /* Cabeçalho principal */
+    --accent: #0052CC !important;
+
+    /* Cores de Fundo (Dark Mode Padrão) */
+    --body-bg: #1F1E1C !important;       /* Off-black/Carvão */
+    --bg-color: #1F1E1C !important;
+    --darkened-bg: rgba(255, 250, 250, 0.02) !important;
+
+    /* Elementos de Bloco (Cards e Linhas) */
+    --breadcrumbs-bg: rgba(255, 250, 250, 0.05) !important;
+    --header-bg: #1F1E1C !important;
+    --header-color: #FFFAFA !important;
+    --header-link-color: #0052CC !important;
+
+    /* Tipografia e Textos */
+    --body-color: #FFFAFA !important;    /* Warm white/Neve */
+    --text-color: #FFFAFA !important;
+    --text-muted: rgba(255, 250, 250, 0.6) !important;
+    --link-color: #0052CC !important;
+    --link-hover-color: #FFFAFA !important;
+
+    /* Bordas Finas e Suaves */
+    --border-color: rgba(255, 250, 250, 0.1) !important;
+}
+
+/* Ajuste sutil nas fontes e cantos para casar com o site */
+body, input, select, textarea {
+    font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+}
+
+.module, .button, input[type=submit] {
+    border-radius: 8px !important; /* Arredondamento suave compatível com o painel */
+}
+
+#header {
+    border-bottom: 1px solid rgba(255, 250, 250, 0.1) !important;
+}
+
+/* --- CUSTOMIZAÇÃO DE FORMULÁRIOS E CAMPOS DE ENTRADA --- */
+form .aligned {
+    background-color: rgba(255, 250, 250, 0.02) !important;
+    border: 1px solid rgba(255, 250, 250, 0.05) !important;
+    padding: var(--spacing-md, 20px) !important;
+    border-radius: var(--radius-md, 8px) !important;
+    margin-bottom: 20px !important;
+}
+
+/* Campos de entrada: Inputs de texto, textareas e seletores (selects) */
+input[type=text], input[type=password], input[type=email], input[type=number],
+input[type=url], textarea, select {
+    background-color: rgba(255, 250, 250, 0.05) !important;
+    border: 1px solid rgba(255, 250, 250, 0.1) !important;
+    color: #FFFAFA !important;
+    border-radius: var(--radius-pill, 9999px) !important; /* Formato pill sutil nos inputs curtos */
+    padding: 8px 16px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Deixar textareas com cantos levemente arredondados em vez de formato pill total */
+textarea {
+    border-radius: var(--radius-md, 8px) !important;
+}
+
+/* Foco nos campos (Focus State) */
+input[type=text]:focus, input[type=password]:focus, textarea:focus, select:focus {
+    border-color: #0052CC !important; /* Azul Executivo da Digitown */
+    box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.2) !important;
+    outline: none !important;
+}
+
+/* Labels e descrições dos campos */
+form .aligned label {
+    color: #FFFAFA !important;
+    font-weight: 600 !important;
+}
+
+.help, .help-block {
+    color: rgba(255, 250, 250, 0.5) !important;
+}
+
+/* Barra de ações inferior (Submit Row) */
+.submit-row {
+    background: #1F1E1C !important;
+    border: 1px solid rgba(255, 250, 250, 0.1) !important;
+    border-radius: var(--radius-md, 8px) !important;
+    padding: 15px !important;
+}
+
+/* Botões do formulário */
+.submit-row input[type=submit], .submit-row a.deletelink {
+    border-radius: var(--radius-pill, 9999px) !important; /* Botões pílula idênticos ao site principal */
+    padding: 10px 24px !important;
+    font-weight: bold !important;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.submit-row input[type=submit].default {
+    background: #0052CC !important; /* Botão principal Azul */
+    color: #FFFAFA !important;
+}
+
+.submit-row input[type=submit].default:hover {
+    background: #0040a3 !important;
+}
