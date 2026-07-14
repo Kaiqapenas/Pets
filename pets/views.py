@@ -1,7 +1,7 @@
 from django.shortcuts import get_object_or_404, render
 from rest_framework import generics, status
 from rest_framework.parsers import FormParser, MultiPartParser
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -52,7 +52,10 @@ class PetDetailView(generics.RetrieveAPIView):
 
 
 class PetGaleriaUploadView(APIView):
+    """Upload de imagens da galeria — restrito a usuários staff/admin."""
+
     parser_classes = (MultiPartParser, FormParser)
+    permission_classes = [IsAdminUser]
 
     def post(self, request, pet_id):
         pet = get_object_or_404(Pet, pk=pet_id)
