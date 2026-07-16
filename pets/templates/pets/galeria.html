@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com" defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -853,7 +853,7 @@
 
         <a href="/" class="nav-logo flex items-center gap-2 flex-shrink-0 ml-auto" aria-label="Digitown">
           <div class="logo-mark flex h-16 items-center justify-center flex-shrink-0">
-            <img src="/static/imagens/logo.png" class="h-16 w-auto max-w-none object-contain flex-shrink-0" alt="Digitown Logo">
+            <img src="/static/imagens/logo.png" width="160" height="64" fetchpriority="high" class="h-16 w-auto max-w-none object-contain flex-shrink-0" alt="Digitown Logo">
           </div>
         </a>
       </div>
@@ -1035,17 +1035,18 @@
       return `<span class="detail-badge ${ativo ? '' : 'is-inactive'}">${label}</span>`;
     }
 
-    function cardPet(pet) {
+    function cardPet(pet, index = 0) {
       const foto = pet.foto_capa || 'https://placehold.co/600x600/EEEEEF/1F1E1C?text=Sem+foto';
       const necessidades = pet.necessidades_especiais
         ? '<span class="pet-badge">Necessidades especiais</span>'
         : '';
       const nome = escapeHtml(pet.nome);
+      const loadingAttr = (index < 4) ? 'fetchpriority="high"' : 'loading="lazy"';
 
       return `
         <article class="pet-card" data-pet-id="${pet.id}" data-pet-nome="${nome}">
           <div class="pet-img-container">
-            <img src="${escapeHtml(foto)}" alt="Foto de ${nome}" loading="lazy">
+            <img src="${escapeHtml(foto)}" alt="Foto de ${nome}" ${loadingAttr} width="600" height="600">
           </div>
           <div class="pet-info">
             <h3 class="pet-title">${nome}</h3>
