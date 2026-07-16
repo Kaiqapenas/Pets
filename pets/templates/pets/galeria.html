@@ -497,8 +497,41 @@
       padding: 1rem;
     }
 
-    #modal-detalhes.is-open {
+    @keyframes modalScaleIn {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes modalScaleOut {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to { opacity: 0; transform: scale(0.95) translateY(10px); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    #modal-detalhes.is-open, #modal-detalhes.is-closing {
       display: flex;
+    }
+
+    #modal-detalhes.is-open #modal-detalhes-panel {
+      animation: modalScaleIn 0.4s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+      will-change: transform, opacity;
+    }
+    #modal-detalhes.is-closing #modal-detalhes-panel {
+      animation: modalScaleOut 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    #modal-detalhes.is-open #modal-detalhes-backdrop {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+    #modal-detalhes.is-closing #modal-detalhes-backdrop {
+      animation: fadeOut 0.3s ease-out forwards;
     }
 
     #modal-detalhes-backdrop {
@@ -690,8 +723,24 @@
       padding: 1rem;
     }
 
-    #modal-adocao.is-open {
+    #modal-adocao.is-open, #modal-adocao.is-closing {
       display: flex;
+    }
+
+    #modal-adocao.is-open #modal-adocao-panel {
+      animation: modalScaleIn 0.4s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+      will-change: transform, opacity;
+    }
+    #modal-adocao.is-closing #modal-adocao-panel {
+      animation: modalScaleOut 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    #modal-adocao.is-open #modal-backdrop {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+    #modal-adocao.is-closing #modal-backdrop {
+      animation: fadeOut 0.3s ease-out forwards;
     }
 
     #modal-backdrop {
@@ -1134,12 +1183,16 @@
     }
 
     function fecharModalDetalhes() {
-      modalDetalhes.classList.remove('is-open');
-      modalDetalhes.setAttribute('aria-hidden', 'true');
-      if (!modalEl.classList.contains('is-open')) {
-        document.body.classList.remove('modal-open');
-      }
-      petDetalheAtual = null;
+      modalDetalhes.classList.add('is-closing');
+      setTimeout(() => {
+        modalDetalhes.classList.remove('is-open');
+        modalDetalhes.classList.remove('is-closing');
+        modalDetalhes.setAttribute('aria-hidden', 'true');
+        if (!modalEl.classList.contains('is-open') && !modalEl.classList.contains('is-closing')) {
+          document.body.classList.remove('modal-open');
+        }
+        petDetalheAtual = null;
+      }, 350);
     }
 
     function abrirModal(petId, petNome) {
@@ -1153,14 +1206,18 @@
     }
 
     function fecharModal() {
-      modalEl.classList.remove('is-open');
-      modalEl.setAttribute('aria-hidden', 'true');
-      if (!modalDetalhes.classList.contains('is-open')) {
-        document.body.classList.remove('modal-open');
-      }
-      formAdocao.reset();
-      btnEnviar.disabled = false;
-      btnEnviar.textContent = 'Enviar solicitação';
+      modalEl.classList.add('is-closing');
+      setTimeout(() => {
+        modalEl.classList.remove('is-open');
+        modalEl.classList.remove('is-closing');
+        modalEl.setAttribute('aria-hidden', 'true');
+        if (!modalDetalhes.classList.contains('is-open') && !modalDetalhes.classList.contains('is-closing')) {
+          document.body.classList.remove('modal-open');
+        }
+        formAdocao.reset();
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = 'Enviar solicitação';
+      }, 350);
     }
 
     function ativarGrupo(containerId, atributo, valor) {
