@@ -491,7 +491,9 @@
       position: fixed;
       inset: 0;
       z-index: 55;
-      display: none;
+      display: flex;
+      visibility: hidden;
+      pointer-events: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
@@ -515,7 +517,8 @@
     }
 
     #modal-detalhes.is-open, #modal-detalhes.is-closing {
-      display: flex;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     #modal-detalhes.is-open #modal-detalhes-panel {
@@ -540,6 +543,7 @@
       background: rgba(0, 0, 0, 0.4);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
     }
 
     #modal-detalhes-panel {
@@ -556,6 +560,7 @@
       display: grid;
       grid-template-columns: 1.1fr 1fr;
       color: var(--color-text-primary);
+      opacity: 0;
     }
 
     .detail-gallery {
@@ -717,14 +722,17 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      display: none;
+      display: flex;
+      visibility: hidden;
+      pointer-events: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
     }
 
     #modal-adocao.is-open, #modal-adocao.is-closing {
-      display: flex;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     #modal-adocao.is-open #modal-adocao-panel {
@@ -749,6 +757,7 @@
       background: rgba(0, 0, 0, 0.4);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
     }
 
     #modal-adocao-panel {
@@ -762,6 +771,7 @@
       border-radius: var(--radius-lg);
       padding: var(--spacing-lg);
       color: var(--color-text-primary);
+      opacity: 0;
     }
 
     #modal-adocao-panel label {
