@@ -104,13 +104,14 @@
       overflow: hidden;
     }
 
-    /* ─── HEADER ─── */
     .site-header {
       background-color: rgba(255, 250, 250, 0.75);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--color-border-primary);
-      position: sticky;
+      position: fixed;
+      width: 100%;
+      left: 0;
       top: 0;
       z-index: 50;
       transition: all var(--duration-medium) var(--ease-default);
@@ -1274,13 +1275,55 @@
 
     carregarPets();
 
-    // Reduz o tamanho do header ao rolar
-    window.addEventListener('scroll', () => {
-      const header = document.querySelector('.site-header');
-      if (window.scrollY > 20) {
-        header.classList.add('is-scrolled');
+    // Compensa a altura do header fixo para não esconder o conteúdo
+    const headerEl = document.querySelector('.site-header');
+    const shellEl = document.querySelector('.catalog-shell');
+    if (headerEl && shellEl) {
+      shellEl.style.paddingTop = `calc(${headerEl.offsetHeight}px + var(--spacing-xl))`;
+    }
+
+    function atualizarLogo() {
+      const logoImg = document.querySelector('.logo-mark img');
+      const isMobile = window.innerWidth < 768;
+      const isScrolled = window.scrollY > 80;
+
+      if (isMobile || isScrolled) {
+        if (logoImg.getAttribute('src') !== '/static/imagens/logo_reduced.png') {
+          logoImg.src = '/static/imagens/logo_reduced.png';
+        }
       } else {
-        header.classList.remove('is-scrolled');
+        if (logoImg.getAttribute('src') !== '/static/imagens/logo.png') {
+          logoImg.src = '/static/imagens/logo.png';
+        }
+      }
+    }
+
+    // Executa no carregamento inicial
+    atualizarLogo();
+
+    window.addEventListener('resize', () => {
+      window.requestAnimationFrame(atualizarLogo);
+    });
+
+    // Reduz o tamanho do header ao rolar (com throttle para não emperrar)
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          const header = document.querySelector('.site-header');
+          if (window.scrollY > 80) {
+            if (!header.classList.contains('is-scrolled')) {
+              header.classList.add('is-scrolled');
+            }
+          } else {
+            if (header.classList.contains('is-scrolled')) {
+              header.classList.remove('is-scrolled');
+            }
+          }
+          atualizarLogo();
+          scrollTicking = false;
+        });
+        scrollTicking = true;
       }
     });
   </script>
